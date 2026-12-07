@@ -1,0 +1,46 @@
+[build]
+  command = "pnpm build:netlify"
+  publish = "dist"
+
+# Page aliases served by the Express routes in index.js
+[[redirects]]
+  from = "/a"
+  to = "/games.html"
+  status = 200
+
+[[redirects]]
+  from = "/play.html"
+  to = "/games.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/b"
+  to = "/apps.html"
+  status = 200
+
+[[redirects]]
+  from = "/c"
+  to = "/settings.html"
+  status = 200
+
+[[redirects]]
+  from = "/d"
+  to = "/tabs.html"
+  status = 200
+
+# Game/app asset proxies (the /e/* handler in index.js)
+[[redirects]]
+  from = "/e/1/*"
+  to = "https://raw.githubusercontent.com/qrs/x/fixy/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/e/2/*"
+  to = "https://raw.githubusercontent.com/3v1/V5-Assets/main/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/e/3/*"
+  to = "https://raw.githubusercontent.com/3v1/V5-Retro/master/:splat"
+  status = 200
